@@ -2,8 +2,8 @@ cask "vphone-launchpad" do
   # "<launchpad>,<bundle>". Only notarized Launchpad builds open under
   # Gatekeeper and not every release ships one, so Launchpad is pinned to the
   # newest `-notarized` asset; the bundle is the newest release of its minor.
-  version "2.18.0,2.18.0"
-  sha256 "f89188088ab38a8a0ba63f805069781d0a333a6883bc6a4161c6aac9b4890e08"
+  version "2.19.0,2.19.0"
+  sha256 "b6624e88c729f5745e799811aa28ac107c0233e8f4863da29d01feaf59512ea5"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version.csv.first}/vphone-launchpad-#{version.csv.first}-notarized.zip"
   name "vphone Launchpad"
@@ -43,7 +43,7 @@ cask "vphone-launchpad" do
   # plus a receipt), and make it the default. Older bundles are kept: machines
   # stay bound to theirs. Non-fatal: never block install.
   #
-  # Steps take literals only: on a bump, update the bundle version (2.18.0) and
+  # Steps take literals only: on a bump, update the bundle version (2.19.0) and
   # the sha256 of VPhone-<bundle>.zip below along with `version`.
   postflight_steps do
     write_file "com.vphone.launchpad.helper.plist", <<~XML
@@ -90,16 +90,16 @@ cask "vphone-launchpad" do
         must_succeed: false
     remove "com.vphone.launchpad.helper.plist"
 
-    unless_path_exists "/Library/Application Support/vphone-launchpad/Bundles/2.18.0" do
+    unless_path_exists "/Library/Application Support/vphone-launchpad/Bundles/2.19.0" do
       run "/usr/bin/curl",
           args:           ["--fail", "--location", "--silent", "--show-error",
                            "--output", "{{staged_path}}/VPhone.zip",
-                           "https://github.com/Lakr233/vphone-cli/releases/download/2.18.0/VPhone-2.18.0.zip"],
+                           "https://github.com/Lakr233/vphone-cli/releases/download/2.19.0/VPhone-2.19.0.zip"],
           network_access: true,
           must_succeed:   false
       # Verify, extract, and write the receipt Launchpad's helper checks.
       run "/bin/zsh",
-          args:         ["-ec", <<~'ZSH', "zsh", "{{staged_path}}", "2.18.0",
+          args:         ["-ec", <<~'ZSH', "zsh", "{{staged_path}}", "2.19.0",
             dir=$1 version=$2 sha256=$3
             trap 'print -u2 -- "Could not install VPhone.bundle $version into Launchpad; install it from Core Bundle in the window instead."' ZERR
             print -r -- "$sha256  $dir/VPhone.zip" | /usr/bin/shasum -a 256 -c -s
@@ -116,31 +116,31 @@ cask "vphone-launchpad" do
               \"version\": \"$version\"
             }" > "$dir/VPhone/receipt.json"
           ZSH
-                         "83a3d2f69acff9d5404aeb2213c7d69da7a1bf5069460b4c46b205c832e6d568"],
+                         "0a4a7c467e3907e08cb7bb476389598e9e30386568c1ebca4ba4b3fd9070fedb"],
           must_succeed: false
       if_path_exists "VPhone/receipt.json" do
         run "/bin/mkdir",
-            args:         ["-p", "/Library/Application Support/vphone-launchpad/Bundles/2.18.0"],
+            args:         ["-p", "/Library/Application Support/vphone-launchpad/Bundles/2.19.0"],
             sudo:         true,
             must_succeed: false
         run "/usr/bin/ditto",
             args: ["{{staged_path}}/VPhone/VPhone.bundle",
-                   "/Library/Application Support/vphone-launchpad/Bundles/2.18.0/VPhone.bundle"],
+                   "/Library/Application Support/vphone-launchpad/Bundles/2.19.0/VPhone.bundle"],
             sudo: true, must_succeed: false
         run "/bin/cp",
             args: ["{{staged_path}}/VPhone/receipt.json",
-                   "/Library/Application Support/vphone-launchpad/Bundles/2.18.0/receipt.json"],
+                   "/Library/Application Support/vphone-launchpad/Bundles/2.19.0/receipt.json"],
             sudo: true, must_succeed: false
         run "/usr/sbin/chown",
-            args: ["-R", "root:wheel", "/Library/Application Support/vphone-launchpad/Bundles/2.18.0"],
+            args: ["-R", "root:wheel", "/Library/Application Support/vphone-launchpad/Bundles/2.19.0"],
             sudo: true, must_succeed: false
       end
       remove ["VPhone.zip", "VPhone"], recursive: true
     end
 
-    if_path_exists "/Library/Application Support/vphone-launchpad/Bundles/2.18.0/receipt.json" do
+    if_path_exists "/Library/Application Support/vphone-launchpad/Bundles/2.19.0/receipt.json" do
       run "/usr/bin/defaults",
-          args:           ["write", "com.vphone.launchpad", "VPhoneLaunchpadActiveBundleVersion", "2.18.0"],
+          args:           ["write", "com.vphone.launchpad", "VPhoneLaunchpadActiveBundleVersion", "2.19.0"],
           writable_paths: ["~/Library/Preferences"]
     end
   end
