@@ -13,12 +13,27 @@ brew install zqxwce/tap/vphone-launchpad
 ```
 
 The cask tracks the newest **notarized** Launchpad (not every release ships
-one; a non-notarized build will not open), together with the newest
-`VPhone.bundle` of the same major version, which it installs into Launchpad's
-bundle store as the default. Upgrading adds newer bundles and keeps the old
-ones. It also puts `vphone-launchpad-cli` on your PATH.
-The cask also installs Launchpad's privileged helper; granting Developer Tools
-access in Host Setup is still done in the app on first launch.
+one; a non-notarized build will not open) and puts `vphone-launchpad-cli` on
+your PATH. It also installs Launchpad's privileged helper; granting Developer
+Tools access in Host Setup is still done in the app on first launch.
+It depends on `vphone-core-bundle`, which Homebrew installs along with it.
+
+## vphone-core-bundle
+
+The `VPhone.bundle` Launchpad runs machines from — the newest one of the
+Launchpad minor it is built for.
+
+```bash
+brew install zqxwce/tap/vphone-core-bundle
+```
+
+Nothing goes on your PATH: Homebrew downloads and verifies the bundle, and the
+cask installs it into Launchpad's bundle store as the default. Upgrading adds
+newer bundles and keeps the old ones, as machines stay bound to theirs.
+
+Homebrew loads a cask from a third-party tap only once you trust it, so this
+one needs `brew trust --cask zqxwce/tap/vphone-core-bundle` (or `brew trust
+zqxwce/tap`) before it installs with Launchpad.
 
 ## vphone-cli
 
