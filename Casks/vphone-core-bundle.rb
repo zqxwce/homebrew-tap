@@ -66,10 +66,14 @@ cask "vphone-core-bundle" do
             args:         ["-p", "/Library/Application Support/vphone-launchpad/Bundles/{{version}}"],
             sudo:         true,
             must_succeed: false
-        # --noqtn: the staged copy is quarantined, and what the store holds is
-        # executed, not opened.
         run "/usr/bin/ditto",
-            args: ["--noqtn", "{{staged_path}}/VPhone.bundle",
+            args: ["{{staged_path}}/VPhone.bundle",
+                   "/Library/Application Support/vphone-launchpad/Bundles/{{version}}/VPhone.bundle"],
+            sudo: true, must_succeed: false
+        # The staged copy carries Homebrew's quarantine, which ditto keeps (even
+        # with --noqtn); what the store holds is executed, not opened.
+        run "/usr/bin/xattr",
+            args: ["-dr", "com.apple.quarantine",
                    "/Library/Application Support/vphone-launchpad/Bundles/{{version}}/VPhone.bundle"],
             sudo: true, must_succeed: false
         run "/bin/cp",
