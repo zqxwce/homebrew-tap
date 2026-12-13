@@ -1,28 +1,18 @@
 cask "vphone-core-bundle" do
-  version "2.19.0"
-  sha256 "0a4a7c467e3907e08cb7bb476389598e9e30386568c1ebca4ba4b3fd9070fedb"
+  version "2.20.0"
+  sha256 "ba906cc7c3cc2aa1527a3102e06ea8a9f5251b356f64230cba15dd33c8f7419f"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
   desc "Core bundle vphone-launchpad runs virtual iPhones from"
   homepage "https://github.com/Lakr233/vphone-cli"
 
-  # Launchpad only opens under Gatekeeper when notarized and not every release
-  # ships such a build, so it is pinned to the newest `-notarized` asset; this
-  # is the newest bundle of that Launchpad's minor, the one it is built for.
+  # vphone-launchpad stays on the newest notarized build, which can be older
+  # than this bundle: Launchpad only requires a minimum bundle version, so a
+  # newer bundle works with it.
   livecheck do
     url :url
-    strategy :github_releases do |json|
-      assets = json.reject { |release| release["draft"] || release["prerelease"] }
-                   .flat_map { |release| release["assets"]&.map { |asset| asset["name"] } || [] }
-      launchpad = assets.filter_map { |name| name[/^vphone-launchpad[._-]v?(\d+(?:\.\d+)+)-notarized\.zip$/i, 1] }
-                        .max_by { |v| Version.new(v) }
-      next if launchpad.nil?
-
-      assets.filter_map { |name| name[/^VPhone[._-]v?(\d+(?:\.\d+)+)\.zip$/i, 1] }
-            .select { |v| Version.new(v).major_minor == Version.new(launchpad).major_minor }
-            .max_by { |v| Version.new(v) }
-    end
+    strategy :github_latest
   end
 
   depends_on arch: :arm64
@@ -59,7 +49,7 @@ cask "vphone-core-bundle" do
               \"version\": \"$version\"
             }" > "$dir/receipt.json"
           ZSH
-                         "0a4a7c467e3907e08cb7bb476389598e9e30386568c1ebca4ba4b3fd9070fedb"],
+                         "ba906cc7c3cc2aa1527a3102e06ea8a9f5251b356f64230cba15dd33c8f7419f"],
           must_succeed: false
       if_path_exists "receipt.json" do
         run "/bin/mkdir",

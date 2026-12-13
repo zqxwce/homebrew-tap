@@ -20,8 +20,9 @@ It depends on `vphone-core-bundle`, which Homebrew installs along with it.
 
 ## vphone-core-bundle
 
-The `VPhone.bundle` Launchpad runs machines from — the newest one of the
-Launchpad minor it is built for.
+The `VPhone.bundle` Launchpad runs machines from — the newest release, which
+can be newer than the notarized Launchpad (Launchpad only requires a minimum
+bundle version).
 
 ```bash
 brew install zqxwce/tap/vphone-core-bundle
