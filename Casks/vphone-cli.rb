@@ -1,10 +1,10 @@
 cask "vphone-cli" do
-  version "2.21.0"
-  sha256 "fea88572bb3e6f61588cd041492a23840293b89b4892a98bced26897e55fb5ce"
+  version "3.1.1"
+  sha256 "a3bc0acb07cd95f6994ba9f3ab21a378caf31436884e8ef58f18cb0e9e7959d9"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
-  desc "Core bundle for booting virtual iPhones: vphone-cli, vphone-vm, vphone-escalator"
+  desc "Core bundle for booting virtual iPhones: vphone-cli, vphone-hv"
   homepage "https://github.com/Lakr233/vphone-cli"
 
   livecheck do
@@ -20,8 +20,7 @@ cask "vphone-cli" do
   # executables are linked onto the PATH. They resolve their frameworks and
   # resources through the symlink, so the bundle must stay intact.
   binary "VPhone.bundle/Contents/MacOS/vphone-cli"
-  binary "VPhone.bundle/Contents/MacOS/vphone-escalator"
-  binary "VPhone.bundle/Contents/MacOS/vphone-vm"
+  binary "VPhone.bundle/Contents/MacOS/vphone-hv"
 
   # The bundle is ad-hoc signed (not notarized), so quarantined executables are
   # refused by Gatekeeper. Use the absolute Apple xattr — a shadowing `xattr`
@@ -42,20 +41,13 @@ cask "vphone-cli" do
     This installs VPhone.bundle for terminal use. vphone-launchpad keeps its
     own copies of the bundle and does not use this one.
 
-    vphone-vm carries private entitlements, so the host must be relaxed in
-    Recovery first — pick ONE path (both need research guests):
-         # A (most permissive):
-         csrutil disable && csrutil allow-research-guests enable
-         #   then, back in macOS:
-         sudo nvram boot-args="amfi_get_out_of_my_way=1 -v"   # reboot after
-         # B (minimal):
-         csrutil enable --without debug && csrutil allow-research-guests enable
-         #   then allowlist this build's vphone-vm through amfid:
-         sudo vphone-escalator allow #{staged_path}/VPhone.bundle/Contents/MacOS/vphone-vm
+    vphone 3 runs guests in vphone-hv on Hypervisor.framework, so SIP stays
+    enabled and nothing is changed in Recovery. It needs an Apple M3 or newer
+    and macOS 15.2 or newer; check this Mac with:
+         vphone-cli host preflight
 
-    VMs created by 1.x do not start in 2.x; use vphone-cli-legacy for those.
-    VMs live under ~/.vphone.
+    VMs created by 1.x need vphone-cli-legacy. VMs live under ~/.vphone.
 
-    Full guide: https://github.com/Lakr233/vphone-cli/blob/main/Documents/Guides/host-setup.md
+    Full guide: https://github.com/Lakr233/vphone-cli/blob/main/Documents/en/get-started/host-setup.md
   EOS
 end

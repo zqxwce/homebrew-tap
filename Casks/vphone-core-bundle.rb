@@ -1,18 +1,28 @@
 cask "vphone-core-bundle" do
-  version "2.21.0"
-  sha256 "fea88572bb3e6f61588cd041492a23840293b89b4892a98bced26897e55fb5ce"
+  version "3.1.1"
+  sha256 "a3bc0acb07cd95f6994ba9f3ab21a378caf31436884e8ef58f18cb0e9e7959d9"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
   desc "Core bundle vphone-launchpad runs virtual iPhones from"
   homepage "https://github.com/Lakr233/vphone-cli"
 
-  # vphone-launchpad stays on the newest notarized build, which can be older
-  # than this bundle: Launchpad only requires a minimum bundle version, so a
-  # newer bundle works with it.
+  # Launchpad accepts only a bundle of its own series (major.minor) and is
+  # pinned to the newest notarized build, so this is the newest bundle of that
+  # build's series.
   livecheck do
     url :url
-    strategy :github_latest
+    strategy :github_releases do |json|
+      assets = json.reject { |release| release["draft"] || release["prerelease"] }
+                   .flat_map { |release| release["assets"]&.map { |asset| asset["name"] } || [] }
+      launchpad = assets.filter_map { |name| name[/^vphone-launchpad[._-]v?(\d+(?:\.\d+)+)-notarized\.zip$/i, 1] }
+                        .max_by { |v| Version.new(v) }
+      next if launchpad.nil?
+
+      assets.filter_map { |name| name[/^VPhone[._-]v?(\d+(?:\.\d+)+)\.zip$/i, 1] }
+            .select { |v| Version.new(v).major_minor == Version.new(launchpad).major_minor }
+            .max_by { |v| Version.new(v) }
+    end
   end
 
   depends_on arch: :arm64
@@ -40,16 +50,16 @@ cask "vphone-core-bundle" do
             cdhash() {
               /usr/bin/codesign -dvvv "$dir/VPhone.bundle/Contents/MacOS/$1" 2>&1 | /usr/bin/sed -n 's/^CDHash=//p'
             }
-            cli=$(cdhash vphone-cli) vm=$(cdhash vphone-vm)
-            [[ -n $cli && -n $vm ]]
+            cli=$(cdhash vphone-cli) hv=$(cdhash vphone-hv)
+            [[ -n $cli && -n $hv ]]
             print -r -- "{
-              \"cdhashes\": { \"vphone-cli\": \"$cli\", \"vphone-vm\": \"$vm\" },
+              \"cdhashes\": { \"vphone-cli\": \"$cli\", \"vphone-hv\": \"$hv\" },
               \"installedAt\": \"$(/bin/date -u +%Y-%m-%dT%H:%M:%SZ)\",
               \"sha256\": \"$sha256\",
               \"version\": \"$version\"
             }" > "$dir/receipt.json"
           ZSH
-                         "fea88572bb3e6f61588cd041492a23840293b89b4892a98bced26897e55fb5ce"],
+                         "a3bc0acb07cd95f6994ba9f3ab21a378caf31436884e8ef58f18cb0e9e7959d9"],
           must_succeed: false
       if_path_exists "receipt.json" do
         run "/bin/mkdir",
