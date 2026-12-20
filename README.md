@@ -20,9 +20,9 @@ It depends on `vphone-core-bundle`, which Homebrew installs along with it.
 
 ## vphone-core-bundle
 
-The `VPhone.bundle` Launchpad runs machines from — the newest release, which
-can be newer than the notarized Launchpad (Launchpad only requires a minimum
-bundle version).
+The `VPhone.bundle` Launchpad runs machines from — the newest one of the
+notarized Launchpad's series (Launchpad accepts only a bundle of its own
+major.minor).
 
 ```bash
 brew install zqxwce/tap/vphone-core-bundle
@@ -44,10 +44,10 @@ zqxwce/tap`) before it installs with Launchpad.
 brew install zqxwce/tap/vphone-cli
 ```
 
-The bundle stays in the Caskroom; `vphone-cli`, `vphone-vm` and
-`vphone-escalator` from its `Contents/MacOS/` are linked onto your PATH.
-Relaxing SIP/AMFI is a manual step — see the cask caveats and the
-[host setup guide](https://github.com/Lakr233/vphone-cli/blob/main/Documents/Guides/host-setup.md).
+The bundle stays in the Caskroom; `vphone-cli` and `vphone-hv` from its
+`Contents/MacOS/` are linked onto your PATH. It needs an Apple M3 or newer and
+macOS 15.2 or newer; SIP stays enabled — see the
+[host setup guide](https://github.com/Lakr233/vphone-cli/blob/main/Documents/en/get-started/host-setup.md).
 
 ## vphone-cli-legacy
 

@@ -1,8 +1,8 @@
 cask "vphone-launchpad" do
   # Only notarized Launchpad builds open under Gatekeeper and not every
   # release ships one, so this is pinned to the newest `-notarized` asset.
-  version "2.19.0"
-  sha256 "b6624e88c729f5745e799811aa28ac107c0233e8f4863da29d01feaf59512ea5"
+  version "3.1.1"
+  sha256 "6699dc14f8af8c4d95b678facccd1301151de09f6fe182e0407d3cccff5b3142"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/vphone-launchpad-#{version}-notarized.zip"
   name "vphone Launchpad"
@@ -97,5 +97,9 @@ cask "vphone-launchpad" do
 
     VPhone.bundle comes from the vphone-core-bundle cask, which Homebrew
     installs with this one and which makes it Launchpad's default.
+
+    vphone 3 needs an Apple M3 or newer and macOS 15.2 or newer; SIP stays
+    enabled. Machines created by 2.x start only once bound to a 3.x bundle:
+         vphone-launchpad-cli vm set-bundle <name> <version>
   EOS
 end
