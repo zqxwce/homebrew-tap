@@ -45,7 +45,7 @@ brew install zqxwce/tap/vphone-cli
 ```
 
 The bundle stays in the Caskroom; `vphone-cli` and `vphone-hv` from its
-`Contents/MacOS/` are linked onto your PATH. It needs an Apple M3 or newer and
+`Contents/MacOS/` are linked onto your PATH. It needs an Apple M2 or newer and
 macOS 15.2 or newer; SIP stays enabled — see the
 [host setup guide](https://github.com/Lakr233/vphone-cli/blob/main/Documents/en/get-started/host-setup.md).
 

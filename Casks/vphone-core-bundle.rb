@@ -1,6 +1,6 @@
 cask "vphone-core-bundle" do
-  version "3.1.1"
-  sha256 "a3bc0acb07cd95f6994ba9f3ab21a378caf31436884e8ef58f18cb0e9e7959d9"
+  version "3.2.0"
+  sha256 "0bb2c0a91ec55026042dea2340941bd7f25320bd8600fe9b44c79d5d58f8c58d"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
@@ -59,7 +59,7 @@ cask "vphone-core-bundle" do
               \"version\": \"$version\"
             }" > "$dir/receipt.json"
           ZSH
-                         "a3bc0acb07cd95f6994ba9f3ab21a378caf31436884e8ef58f18cb0e9e7959d9"],
+                         "0bb2c0a91ec55026042dea2340941bd7f25320bd8600fe9b44c79d5d58f8c58d"],
           must_succeed: false
       if_path_exists "receipt.json" do
         run "/bin/mkdir",
