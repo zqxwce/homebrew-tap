@@ -1,8 +1,8 @@
 cask "vphone-launchpad" do
   # Only notarized Launchpad builds open under Gatekeeper and not every
   # release ships one, so this is pinned to the newest `-notarized` asset.
-  version "3.3.0"
-  sha256 "e8f60e598b07a4e6261470b11fb85a2cc95e782c84552cf45bfdefed72520caf"
+  version "3.3.1"
+  sha256 "80cd0040c877ba70a5f1ede4119bab5e4e6aad0950a90c08e83929c2056483b7"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/vphone-launchpad-#{version}-notarized.zip"
   name "vphone Launchpad"
