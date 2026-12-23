@@ -1,6 +1,6 @@
 cask "vphone-cli" do
-  version "3.2.2"
-  sha256 "beebea6679e39c886834123a3b607b8b0757d7f3431f01f8bbb8fca3a26763d3"
+  version "3.3.0"
+  sha256 "2c064c912eea7afa9126bcd0f2e8d6acfdd732c5fd083bab34b862dd8315284d"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
@@ -42,8 +42,8 @@ cask "vphone-cli" do
     own copies of the bundle and does not use this one.
 
     vphone 3 runs guests in vphone-hv on Hypervisor.framework, so SIP stays
-    enabled and nothing is changed in Recovery. vphone #{version} needs an
-    Apple M2 or newer and macOS 15.2 or newer; check this Mac with:
+    enabled and nothing is changed in Recovery. vphone #{version} needs
+    macOS 15.2 or newer; check this Mac with:
          vphone-cli host preflight
 
     VMs created by 1.x need vphone-cli-legacy. VMs live under ~/.vphone.
