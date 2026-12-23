@@ -1,6 +1,6 @@
 cask "vphone-cli" do
-  version "3.2.0"
-  sha256 "0bb2c0a91ec55026042dea2340941bd7f25320bd8600fe9b44c79d5d58f8c58d"
+  version "3.2.2"
+  sha256 "beebea6679e39c886834123a3b607b8b0757d7f3431f01f8bbb8fca3a26763d3"
 
   url "https://github.com/Lakr233/vphone-cli/releases/download/#{version}/VPhone-#{version}.zip"
   name "VPhone.bundle"
